@@ -1,0 +1,29 @@
+{
+  "trigger_input": {
+    "konu": "girişimcilik",
+    "formMode": "test"
+  },
+  "platforms": {
+    "youtube_shorts": {
+      "operation": "List a channel's Shorts",
+      "source_url": "https://www.youtube.com/@Google/shorts",
+      "split_out_count": 48,
+      "sample_fields": ["id", "url", "title", "viewCountInt", "viewCountText", "description"]
+    },
+    "instagram_reels": {
+      "operation": "List Instagram user reels",
+      "user_id": "25025320",
+      "media_type": "clips",
+      "split_out_count": 12,
+      "sample_fields": ["pk", "id", "code", "play_count", "like_count", "comment_count"]
+    },
+    "tiktok_search": {
+      "operation": "Get TikTok top search results",
+      "query_expression": "{{ $json.konu }}",
+      "split_out_count": 12,
+      "sample_fields": ["id", "desc", "createTime", "video.id", "video.width", "video.height", "video.duration", "video.ratio"]
+    }
+  },
+  "merged_total_items": 72,
+  "llm_model": "qwen3-v1-30b"
+}
